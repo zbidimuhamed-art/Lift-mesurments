@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المعراج - نظام مقاسات كبائن المصاعد</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: 'Cairo', sans-serif;
+background: linear-gradient(135deg, #1a237e 0%, #0d47a1 50%, #1b5e20 100%);
+min-height: 100vh;
+padding: 20px;
+}
+.container {
+max-width: 1400px;
+margin: 0 auto;
+background: rgba(255, 255, 255, 0.98);
+border-radius: 20px;
+box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+overflow: hidden;
+}
+.header {
+background: linear-gradient(135deg, #0d47a1 0%, #1976d2 50%, #0d47a1 100%);
+color: white;
+padding: 40px;
+text-align: center;
+border-bottom: 5px solid #4caf50;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+min-height: 350px;
+}
+.logo-img {
+width: 300px;
+height: 300px;
+object-fit: contain;
+margin-bottom: 20px;
+background: white;
+border-radius: 50%;
+padding: 20px;
+box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+.header p {
+font-size: 1.6rem;
+opacity: 0.95;
+color: #c8e6c9;
+margin-top: 15px;
+font-weight: 700;
+}
+.login-container {
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 500px;
+padding: 40px;
+background: linear-gradient(to bottom, #e8f5e9 0%, #ffffff 100%);
+}
+.login-box {
+background: white;
+padding: 40px;
+border-radius: 20px;
+box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+width: 100%;
+max-width: 450px;
+border: 3px solid #1976d2;
+}
+.login-title {
+text-align: center;
+color: #0d47a1;
+font-size: 2rem;
+font-weight: 800;
+margin-bottom: 30px;
+}
+.login-input-group {
+margin-bottom: 20px;
+}
+.login-input-group label {
+display: block;
+font-weight: 700;
+color: #0d47a1;
+margin-bottom: 8px;
+font-size: 1.1rem;
+}
+.login-input-group input {
+width: 100%;
+padding: 15px;
+border: 3px solid #1976d2;
+border-radius: 10px;
+font-size: 1.2rem;
+font-family: 'Cairo', sans-serif;
+text-align: center;
+}
+.login-btn {
+width: 100%;
+padding: 15px;
+background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+color: white;
+border: none;
+border-radius: 10px;
+font-size: 1.3rem;
+font-weight: 800;
+cursor: pointer;
+transition: all 0.3s ease;
+margin-top: 10px;
+}
+.login-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 5px 20px rgba(76, 175, 80, 0.4);
+}
+.error-msg {
+background: #ffebee;
+color: #c62828;
+padding: 12px;
+border-radius: 8px;
+text-align: center;
+margin-top: 15px;
+font-weight: 700;
+display: none;
+}
+.user-info {
+background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+color: white;
+padding: 15px 30px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 10px;
+}
+.admin-btn {
+background: #ff9800;
+color: white;
+border: none;
+padding: 10px 25px;
+border-radius: 8px;
+font-weight: 700;
+cursor: pointer;
+font-family: 'Cairo', sans-serif;
+font-size: 1rem;
+transition: all 0.3s ease;
+}
+.admin-btn:hover {
+background: #f57c00;
+transform: translateY(-2px);
+}
+.logout-btn {
+background: #d32f2f;
+color: white;
+border: none;
+padding: 10px 25px;
+border-radius: 8px;
+font-weight: 700;
+cursor: pointer;
+font-family: 'Cairo', sans-serif;
+font-size: 1rem;
+transition: all 0.3s ease;
+}
+.logout-btn:hover {
+background: #b71c1c;
+transform: translateY(-2px);
+}
+.content, .admin-panel {
+padding: 30px;
+background: linear-gradient(to bottom, #e8f5e9 0%, #ffffff 100%);
+display: none;
+}
+.admin-panel {
+background: linear-gradient(to bottom, #fff3e0 0%, #ffffff 100%);
+}
+.admin-title {
+color: #e65100;
+font-size: 2rem;
+font-weight: 800;
+margin-bottom: 30px;
+text-align: center;
+}
+.back-btn {
+background: #1976d2;
+color: white;
+border: none;
+padding: 12px 30px;
+border-radius: 8px;
+font-weight: 700;
+cursor: pointer;
+font-family: 'Cairo', sans-serif;
+font-size: 1.1rem;
+margin-bottom: 20px;
+transition: all 0.3s ease;
+}
+.back-btn:hover {
+background: #1565c0;
+transform: translateY(-2px);
+}
+.users-table {
+width: 100%;
+border-collapse: collapse;
+background: white;
+border-radius: 15px;
+overflow: hidden;
+box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+margin-bottom: 20px;
+}
+.users-table th {
+background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+color: white;
+padding: 15px;
+font-weight: 800;
+font-size: 1.1rem;
+}
+.users-table td {
+padding: 12px 15px;
+border-bottom: 1px solid #e0e0e0;
+text-align: center;
+}
+.users-table tr:hover {
+background: #f5f5f5;
+}
+.change-pass-btn {
+background: #4caf50;
+color: white;
+border: none;
+padding: 8px 20px;
+border-radius: 6px;
+font-weight: 700;
+cursor: pointer;
+font-family: 'Cairo', sans-serif;
+transition: all 0.3s ease;
+}
+.change-pass-btn:hover {
+background: #45a049;
+transform: scale(1.05);
+}
+.pass-input {
+padding: 8px 12px;
+border: 2px solid #1976d2;
+border-radius: 6px;
+font-family: 'Cairo', sans-serif;
+width: 150px;
+}
+.input-section {
+background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+border-radius: 15px;
+padding: 25px;
+margin-bottom: 30px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+border: 3px solid #4caf50;
+}
+.input-title {
+color: white;
+font-size: 1.6rem;
+font-weight: 700;
+margin-bottom: 20px;
+text-align: center;
+}
+.input-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 20px;
+}
+.input-group {
+background: rgba(255,255,255,0.95);
+padding: 20px;
+border-radius: 12px;
+border: 3px solid #4caf50;
+}
+.input-group label {
+display: block;
+font-weight: 700;
+color: #0d47a1;
+margin-bottom: 10px;
+font-size: 1.2rem;
+}
+.input-wrapper {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.input-wrapper input {
+flex: 1;
+padding: 15px;
+border: 3px solid #1976d2;
+border-radius: 8px;
+font-size: 1.3rem;
+font-weight: 700;
+text-align: center;
+color: #0d47a1;
+font-family: 'Cairo', sans-serif;
+}
+.unit {
+background: #4caf50;
+color: white;
+padding: 12px 18px;
+border-radius: 8px;
+font-weight: 800;
+font-size: 1.1rem;
+}
+.results-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+gap: 25px;
+}
+.cabin-card {
+background: white;
+border-radius: 15px;
+overflow: hidden;
+box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+border: 3px solid #e0e0e0;
+transition: all 0.3s ease;
+}
+.cabin-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+border-color: #1976d2;
+}
+.cabin-header {
+padding: 18px;
+text-align: center;
+font-weight: 800;
+font-size: 1.4rem;
+color: white;
+text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+.rear { background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%); }
+.side { background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%); }
+.opposite { background: linear-gradient(135deg, #0277bd 0%, #01579b 100%); }
+.adjacent { background: linear-gradient(135deg, #388e3c 0%, #2e7d32 100%); }
+.cabin-body {
+padding: 20px;
+}
+.data-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 14px 0;
+border-bottom: 2px solid #e0e0e0;
+}
+.data-row:last-child {
+border-bottom: none;
+}
+.data-label {
+font-weight: 700;
+color: #424242;
+font-size: 1rem;
+}
+.data-value {
+font-weight: 800;
+color: #0d47a1;
+font-size: 1.15rem;
+background: #e3f2fd;
+padding: 8px 15px;
+border-radius: 8px;
+border: 2px solid #1976d2;
+min-width: 120px;
+text-align: center;
+}
+.data-value.highlight {
+background: #e8f5e9;
+border-color: #4caf50;
+color: #2e7d32;
+}
+.door-opening {
+background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+color: white;
+padding: 8px 20px;
+border-radius: 25px;
+font-weight: 800;
+font-size: 1.1rem;
+box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.machine-load {
+background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+color: white;
+padding: 10px;
+border-radius: 10px;
+text-align: center;
+font-weight: 800;
+font-size: 1.2rem;
+margin-top: 15px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.technical-support {
+background: linear-gradient(135deg, #ff5722 0%, #d84315 100%);
+color: white;
+padding: 10px;
+border-radius: 10px;
+text-align: center;
+font-weight: 800;
+font-size: 1.1rem;
+margin-top: 15px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+animation: pulse 2s infinite;
+}
+@keyframes pulse {
+0% { transform: scale(1); }
+50% { transform: scale(1.02); }
+100% { transform: scale(1); }
+}
+.data-management {
+background: white;
+padding: 20px;
+border-radius: 15px;
+margin-top: 20px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+border: 2px solid #e0e0e0;
+}
+.data-management h3 {
+color: #0d47a1;
+margin-bottom: 15px;
+text-align: center;
+font-size: 1.3rem;
+}
+.data-buttons {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+justify-content: center;
+}
+.data-btn {
+padding: 12px 25px;
+border: none;
+border-radius: 8px;
+font-weight: 700;
+cursor: pointer;
+font-family: 'Cairo', sans-serif;
+font-size: 1rem;
+transition: all 0.3s ease;
+}
+.export-btn {
+background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+color: white;
+}
+.export-btn:hover {
+background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+transform: translateY(-2px);
+}
+.import-btn {
+background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+color: white;
+position: relative;
+overflow: hidden;
+}
+.import-btn:hover {
+background: linear-gradient(135deg, #f57c00 0%, #ef6c00 100%);
+transform: translateY(-2px);
+}
+.reset-btn {
+background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+color: white;
+}
+.reset-btn:hover {
+background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);
+transform: translateY(-2px);
+}
+#fileInput {
+display: none;
+}
+.storage-status {
+background: #e8f5e9;
+color: #2e7d32;
+padding: 10px;
+border-radius: 8px;
+text-align: center;
+margin-bottom: 20px;
+font-weight: 700;
+border: 2px solid #4caf50;
+}
+@media (max-width: 768px) {
+.logo-img { width: 200px; height: 200px; }
+.header { min-height: 250px; padding: 20px; }
+.input-grid { grid-template-columns: 1fr; }
+.results-grid { grid-template-columns: 1fr; }
+.users-table { font-size: 0.9rem; }
+.pass-input { width: 100px; }
+.data-buttons { flex-direction: column; }
+.data-btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<img src="https://kimi-web-img.moonshot.cn/img/i.imgur.com/9xL2Q8M.png" alt="المعراج - لتركيب وصيانة المصاعد" class="logo-img">
+<p>نظام مقاسات كبائن المصاعد</p>
+</div>
+<div class="login-container" id="loginSection">
+<div class="login-box">
+<div class="login-title">تسجيل الدخول</div>
+<div class="login-input-group">
+<label>اسم المستخدم</label>
+<input type="text" id="username" placeholder="أدخل اسم المستخدم">
+</div>
+<div class="login-input-group">
+<label>كلمة المرور</label>
+<input type="password" id="password" placeholder="أدخل كلمة المرور">
+</div>
+<button class="login-btn" onclick="login()">دخول</button>
+<div class="error-msg" id="errorMsg">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+</div>
+</div>
+<div class="user-info" id="userInfo" style="display: none;">
+<span>المستخدم: <span id="currentUserName"></span></span>
+<div>
+<button class="admin-btn" id="adminPanelBtn" onclick="showAdminPanel()" style="display: none;">لوحة التحكم</button>
+<button class="logout-btn" onclick="logout()">تسجيل خروج</button>
+</div>
+</div>
+<div class="content" id="mainContent">
+<div class="input-section">
+<div class="input-title">إدخال مقاسات البير</div>
+<div class="input-grid">
+<div class="input-group">
+<label>عمق البير</label>
+<div class="input-wrapper">
+<input type="number" id="shaftDepth" placeholder="0" oninput="calculate()">
+<span class="unit">مم</span>
+</div>
+</div>
+<div class="input-group">
+<label>عرض البير (X)</label>
+<div class="input-wrapper">
+<input type="number" id="shaftWidth" placeholder="0" oninput="calculate()">
+<span class="unit">مم</span>
+</div>
+</div>
+</div>
+</div>
+<div class="results-grid" id="results"></div>
+</div>
+<div class="admin-panel" id="adminPanel">
+<button class="back-btn" onclick="showMainContent()">العودة للحاسبة</button>
+<div class="admin-title">لوحة تحكم المدير - تغيير كلمات المرور</div>
+<div class="storage-status" id="storageStatus">✓ البيانات محفوظة تلقائياً في المتصفح</div>
+<table class="users-table">
+<thead>
+<tr>
+<th>اسم المستخدم</th>
+<th>كلمة المرور الحالية</th>
+<th>كلمة المرور الجديدة</th>
+<th>إجراء</th>
+</tr>
+</thead>
+<tbody id="usersTableBody"></tbody>
+</table>
+<div class="data-management">
+<h3>إدارة البيانات (نسخ احتياطي واستعادة)</h3>
+<div class="data-buttons">
+<button class="data-btn export-btn" onclick="exportData()">📥 تصدير البيانات (JSON)</button>
+<button class="data-btn import-btn" onclick="document.getElementById('fileInput').click()">📤 استيراد البيانات (JSON)</button>
+<input type="file" id="fileInput" accept=".json" onchange="importData(this)">
+<button class="data-btn reset-btn" onclick="resetToDefault()">🔄 استعادة الإعدادات الافتراضية</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+const STORAGE_KEY = 'elevator_users_data';
+const DEFAULT_USERS = {
+'admin': 'admin0101',
+'user1': 'pass1', 'user2': 'pass2', 'user3': 'pass3', 'user4': 'pass4', 'user5': 'pass5',
+'user6': 'pass6', 'user7': 'pass7', 'user8': 'pass8', 'user9': 'pass9', 'user10': 'pass10',
+'user11': 'pass11', 'user12': 'pass12', 'user13': 'pass13', 'user14': 'pass14', 'user15': 'pass15',
+'user16': 'pass16', 'user17': 'pass17', 'user18': 'pass18', 'user19': 'pass19', 'user20': 'pass20'
+};
+function loadUsers() {
+try {
+const stored = localStorage.getItem(STORAGE_KEY);
+if (stored) {
+return JSON.parse(stored);
+}
+} catch (e) {
+console.error('Error loading from localStorage:', e);
+}
+return { ...DEFAULT_USERS };
+}
+function saveUsers(users) {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+updateStorageStatus('✓ تم حفظ التغييرات تلقائياً', 'success');
+} catch (e) {
+console.error('Error saving to localStorage:', e);
+updateStorageStatus('✗ خطأ في الحفظ', 'error');
+}
+}
+function updateStorageStatus(message, type) {
+const statusEl = document.getElementById('storageStatus');
+if (statusEl) {
+statusEl.textContent = message;
+statusEl.style.background = type === 'success' ? '#e8f5e9' : '#ffebee';
+statusEl.style.color = type === 'success' ? '#2e7d32' : '#c62828';
+statusEl.style.borderColor = type === 'success' ? '#4caf50' : '#f44336';
+}
+}
+function exportData() {
+const dataStr = JSON.stringify(users, null, 2);
+const blob = new Blob([dataStr], { type: 'application/json' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `elevator_users_backup_${new Date().toISOString().split('T')[0]}.json`;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+updateStorageStatus('✓ تم تصدير البيانات بنجاح', 'success');
+}
+function importData(input) {
+const file = input.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = function(e) {
+try {
+const importedUsers = JSON.parse(e.target.result);
+if (confirm(`هل أنت متأكد من استيراد البيانات؟ سيتم استبدال ${Object.keys(users).length} مستخدم بـ ${Object.keys(importedUsers).length} مستخدم`)) {
+users = importedUsers;
+saveUsers(users);
+loadUsersTable();
+updateStorageStatus('✓ تم استيراد البيانات بنجاح', 'success');
+}
+} catch (error) {
+alert('خطأ في قراءة الملف: ' + error.message);
+updateStorageStatus('✗ خطأ في الاستيراد', 'error');
+}
+};
+reader.readAsText(file);
+input.value = '';
+}
+function resetToDefault() {
+if (confirm('⚠️ هل أنت متأكد؟ سيتم حذف جميع التغييرات واستعادة كلمات المرور الافتراضية!')) {
+users = { ...DEFAULT_USERS };
+saveUsers(users);
+loadUsersTable();
+updateStorageStatus('✓ تم استعادة الإعدادات الافتراضية', 'success');
+}
+}
+let users = loadUsers();
+let currentUser = null;
+function login() {
+const username = document.getElementById('username').value.trim();
+const password = document.getElementById('password').value;
+if (users[username] && users[username] === password) {
+currentUser = username;
+document.getElementById('loginSection').style.display = 'none';
+document.getElementById('userInfo').style.display = 'flex';
+document.getElementById('mainContent').style.display = 'block';
+document.getElementById('currentUserName').textContent = username;
+document.getElementById('errorMsg').style.display = 'none';
+if (username === 'admin') {
+document.getElementById('adminPanelBtn').style.display = 'inline-block';
+}
+} else {
+document.getElementById('errorMsg').style.display = 'block';
+setTimeout(() => {
+document.getElementById('errorMsg').style.display = 'none';
+}, 3000);
+}
+}
+function logout() {
+currentUser = null;
+document.getElementById('loginSection').style.display = 'flex';
+document.getElementById('userInfo').style.display = 'none';
+document.getElementById('mainContent').style.display = 'none';
+document.getElementById('adminPanel').style.display = 'none';
+document.getElementById('username').value = '';
+document.getElementById('password').value = '';
+document.getElementById('shaftDepth').value = '';
+document.getElementById('shaftWidth').value = '';
+document.getElementById('results').innerHTML = '';
+}
+function showAdminPanel() {
+if (currentUser !== 'admin') return;
+document.getElementById('mainContent').style.display = 'none';
+document.getElementById('adminPanel').style.display = 'block';
+loadUsersTable();
+}
+function showMainContent() {
+document.getElementById('adminPanel').style.display = 'none';
+document.getElementById('mainContent').style.display = 'block';
+}
+function loadUsersTable() {
+const tbody = document.getElementById('usersTableBody');
+let html = '';
+Object.keys(users).forEach(username => {
+if (username !== 'admin') {
+html += `<tr>
+<td><strong>${username}</strong></td>
+<td>${users[username]}</td>
+<td><input type="text" class="pass-input" id="newpass_${username}" placeholder="كلمة مرور جديدة"></td>
+<td><button class="change-pass-btn" onclick="changePassword('${username}')">تغيير</button></td>
+</tr>`;
+}
+});
+tbody.innerHTML = html;
+}
+function changePassword(username) {
+const newPass = document.getElementById('newpass_' + username).value.trim();
+if (!newPass) {
+alert('الرجاء إدخال كلمة مرور جديدة');
+return;
+}
+if (newPass.length < 4) {
+alert('كلمة المرور يجب أن تكون 4 أحرف على الأقل');
+return;
+}
+users[username] = newPass;
+saveUsers(users);
+alert(`تم تغيير كلمة مرور ${username} بنجاح!`);
+document.getElementById('newpass_' + username).value = '';
+loadUsersTable();
+}
+const cabins = {
+rear: { name: 'ثقال خلفي', depthCoeff: -720, widthCoeff: -480, headerClass: 'rear' },
+side: { name: 'ثقال جانبي', depthCoeff: -430, widthCoeff: -700, headerClass: 'side' },
+opposite: { name: 'بابين متقابلين', depthCoeff: -650, widthCoeff: -700, headerClass: 'opposite' },
+adjacent: { name: 'بابين متجاورين (أبواب أوتو)', depthCoeff: -790, widthCoeff: -440, headerClass: 'adjacent' }
+};
+function getDoorOpening(shaftWidth, cabinWidth) {
+const X = shaftWidth;
+let doorResult = '';
+let doorSize = 0;
+if (X < 1150) {
+return "غير متطابق";
+} else if (X > 1150 && X <= 1350) {
+doorResult = "80يدوي";
+doorSize = 800;
+} else if (X > 1350 && X <= 1450) {
+doorResult = "70SO";
+doorSize = 700;
+} else if (X > 1450 && X <= 1550) {
+doorResult = "70CO";
+doorSize = 700;
+} else if (X > 1550 && X <= 1640) {
+doorResult = "80SO";
+doorSize = 800;
+} else if (X > 1640 && X <= 1850) {
+doorResult = "80CO";
+doorSize = 800;
+} else if (X >= 1851) {
+doorResult = "90CO";
+doorSize = 900;
+} else {
+return "غير متطابق";
+}
+if (doorSize > cabinWidth) {
+return "غير متطابق";
+}
+return doorResult;
+}
+function getMachineLoad(calculatedLoad, persons) {
+if (persons > 18) {
+return "يتطلب تدخل فني";
+}
+if (calculatedLoad <= 450) return "450 kg";
+if (calculatedLoad <= 630) return "630 kg";
+if (calculatedLoad <= 800) return "800 kg";
+if (calculatedLoad <= 1000) return "1000 kg";
+if (calculatedLoad <= 1300) return "1300 kg";
+if (1380<calculatedLoad <= 1500) return "1600 kg";
+return "يتطلب تدخل فني";
+}
+function calculate() {
+const depth = parseFloat(document.getElementById('shaftDepth').value) || 0;
+const width = parseFloat(document.getElementById('shaftWidth').value) || 0;
+let html = '';
+Object.keys(cabins).forEach(key => {
+const c = cabins[key];
+const cabinDepth = depth + c.depthCoeff;
+const cabinWidth = width + c.widthCoeff;
+const area = (cabinDepth / 1000) * (cabinWidth / 1000);
+const load = (area / 0.20) * 80;
+const persons = Math.floor(area / 0.20);
+const valid = cabinDepth > 0 && cabinWidth > 0;
+const doorOpening = valid ? getDoorOpening(width, cabinWidth) : "---";
+const machineLoad = valid ? getMachineLoad(load, persons) : "---";
+const isTechnical = valid && persons > 21;
+html += `<div class="cabin-card">
+<div class="cabin-header ${c.headerClass}">${c.name}</div>
+<div class="cabin-body">
+<div class="data-row">
+<span class="data-label">عمق الكابينة</span>
+<span class="data-value">${valid ? cabinDepth + ' مم' : '---'}</span>
+</div>
+<div class="data-row">
+<span class="data-label">عرض الكابينة</span>
+<span class="data-value">${valid ? cabinWidth + ' مم' : '---'}</span>
+</div>
+<div class="data-row">
+<span class="data-label">المساحة الداخلية</span>
+<span class="data-value highlight">${valid ? area.toFixed(3) + ' م²' : '---'}</span>
+</div>
+<div class="data-row">
+<span class="data-label">الحمولة حسب المساحة</span>
+<span class="data-value">${valid ? Math.round(load) + ' كغ' : '---'}</span>
+</div>
+<div class="data-row">
+<span class="data-label">عدد الأشخاص</span>
+<span class="data-value">${valid ? persons + ' شخص' : '---'}</span>
+</div>
+<div class="data-row">
+<span class="data-label">فتحة الباب</span>
+<span class="door-opening">${doorOpening}</span>
+</div>
+${isTechnical ? '<div class="technical-support">يتطلب تدخل فني</div>' : '<div class="machine-load">حمولة المكينة: ' + machineLoad + '</div>'}
+</div>
+</div>`;
+});
+document.getElementById('results').innerHTML = html;
+}
+document.addEventListener('keypress', function(e) {
+if (e.key === 'Enter' && document.getElementById('loginSection').style.display !== 'none') {
+login();
+}
+});
+window.onload = function() {
+console.log('تم تحميل البيانات من LocalStorage:', Object.keys(users).length, 'مستخدم');
+};
+</script>
+</body>
+</html>
